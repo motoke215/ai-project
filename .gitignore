@@ -1,0 +1,87 @@
+# GitHub ignore for AI项目
+
+# === 系统 & IDE ===
+.node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.env
+*.env
+
+# === OpenClaw 运行时 ===
+.openclaw/
+AGENTS.md           # 包含敏感路径和上下文
+HEARTBEAT.md
+TOOLS.md
+twitter.env
+
+# === 临时 / 草稿文件 ===
+*.zip
+*.rar
+*.tar
+*.tar.gz
+files_backup_*
+
+# === 编译 / 输出 ===
+dist/
+build/
+*.exe
+*.dll
+*.o
+*.so
+*.app
+
+# === 项目子目录（单独管理或有其他git仓库的） ===
+# 这些目录可能有自己的 .git 或者是独立的子项目
+TokenSaverHub/
+AI-Project-Remote-Hub/
+claw-agent/
+elec-quote-system/
+duoagent/
+dashboard/
+projects/
+V4版/
+桥接/
+桥接2/
+files/
+workspace/
+github备份/
+临时/
+临时2/
+备用/
+备用2/
+桌面整理/
+桌面整理备份/
+我的维护/
+股票分析/
+记账/
+诊断/
+灵感/
+灵感备份/
+剪贴板/
+浏览器/
+视频/
+语音/
+重要文件/
+自动化/
+自动化备份/
+# skills 目录暂不追踪（包含大量子模块）
+skills/
+
+# === 日志 & 数据库 ===
+backend.log
+*.db
+*.sqlite
+
+# === 其他 ===
+.dirs_utf8.txt
+_find_pdf.py
+_list.ps1
+rename_desktop.ps1
+inspect_*.ps1
+test_*.py
+test_*.ps1
+check_*.py
+find_*.py
+fix_*.py
