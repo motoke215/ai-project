@@ -104,6 +104,59 @@ def _get_memory_summary() -> dict:
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+# SESSION.md 管理（上下文恢复核心）
+# ══════════════════════════════════════════════════════════════════════════════
+
+SESSION_FILE = WORKSPACE / "SESSION.md"
+
+
+def get_current_session_state() -> dict | None:
+    """
+    读取当前 SESSION.md，返回状态字典。
+    用于新 session 启动时恢复上下文。
+    """
+    if not SESSION_FILE.exists():
+        return None
+    try:
+        content = SESSION_FILE.read_text(encoding="utf-8")
+        return {"content": content, "updated": SESSION_FILE.stat().st_mtime}
+    except Exception as e:
+        print(f"[self_manager] 读取 SESSION.md 失败: {e}")
+        return None
+
+
+def update_session_current_task(task_name: str, status: str, details: str = "") -> bool:
+    """
+    更新 SESSION.md 中"当前进行中的任务"。
+    任务开始、完成、切换时调用。
+    """
+    try:
+        now = datetime.now().strftime("%Y-%m-%d %H:%M")
+        entry = f"\n### {now} | {task_name} [{status}]"
+        if details:
+            entry += f"\n{details}"
+        with open(SESSION_FILE, "a", encoding="utf-8") as f:
+            f.write(entry)
+        return True
+    except Exception as e:
+        print(f"[self_manager] 更新 SESSION.md 失败: {e}")
+        return False
+
+
+def append_to_session(content: str) -> bool:
+    """
+    追加任意内容到 SESSION.md。
+    """
+    try:
+        with open(SESSION_FILE, "a", encoding="utf-8") as f:
+            f.write("\n" + content)
+        return True
+    except Exception as e:
+        print(f"[self_manager] 追加到 SESSION.md 失败: {e}")
+        return False
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 # 主动压缩（Proactive Compaction）
 # ══════════════════════════════════════════════════════════════════════════════
 
